@@ -1,0 +1,349 @@
+
+/* ===================================
+   MoneyMate - Premium Finance Dashboard
+=================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #7357e8;
+    --primary-dark: #5b40c7;
+    --background: #f7f6fc;
+    --white: #ffffff;
+    --text: #25233a;
+    --muted: #88869a;
+    --green: #159b70;
+    --red: #e05265;
+    --border: #eeedf4;
+    --shadow: 0 8px 28px rgba(48, 37, 91, 0.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(120deg, #7357e8, #9275f5);
+    color: white;
+    padding: 25px 7%;
+    box-shadow: 0 5px 20px rgba(115, 87, 232, 0.2);
+}
+
+header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+header p {
+    opacity: 0.9;
+    margin-top: 4px;
+}
+
+/* Main layout */
+
+main {
+    width: 90%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+/* Dashboard */
+
+.summary-container,
+.summary-section > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.summary-card {
+    background: var(--white);
+    padding: 27px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 35px rgba(48, 37, 91, 0.12);
+}
+
+.summary-card h3 {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.summary-card p {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.income-card {
+    border-top: 4px solid var(--green);
+}
+
+.expense-card {
+    border-top: 4px solid var(--red);
+}
+
+.balance-card {
+    border-top: 4px solid var(--primary);
+}
+
+.income-card p {
+    color: var(--green);
+}
+
+.expense-card p {
+    color: var(--red);
+}
+
+.balance-card p {
+    color: var(--primary);
+}
+
+/* Form and transaction sections */
+
+#transaction-form,
+.form-section,
+.transaction-section {
+    background: var(--white);
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+#transaction-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+#transaction-form input,
+#transaction-form select,
+input,
+select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e4e1ef;
+    border-radius: 11px;
+    background: #fbfaff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+#transaction-form input:focus,
+#transaction-form select:focus,
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(115, 87, 232, 0.12);
+}
+
+#transaction-form button {
+    grid-column: 1 / -1;
+}
+
+/* Buttons */
+
+button {
+    border: none;
+    border-radius: 11px;
+    padding: 13px 20px;
+    background: var(--primary);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Filter */
+
+#filter-type {
+    max-width: 220px;
+    margin-bottom: 20px;
+}
+
+/* Transaction list */
+
+#transaction-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px;
+    background: #fbfaff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: 0.2s ease;
+}
+
+.transaction-item:hover {
+    background: #f5f2ff;
+    transform: translateX(3px);
+}
+
+.transaction-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.transaction-details strong {
+    font-size: 15px;
+}
+
+.transaction-details small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.transaction-amount {
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.income-transaction {
+    border-left: 4px solid var(--green);
+}
+
+.expense-transaction {
+    border-left: 4px solid var(--red);
+}
+
+.income-transaction .transaction-amount {
+    color: var(--green);
+}
+
+.expense-transaction .transaction-amount {
+    color: var(--red);
+}
+
+/* Delete button */
+
+.delete-button {
+    background: #fff0f1;
+    color: var(--red);
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+.delete-button:hover {
+    background: var(--red);
+    color: white;
+}
+
+/* Empty state and errors */
+
+#empty-state {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px 10px;
+}
+
+#form-error {
+    color: var(--red);
+    font-size: 13px;
+    grid-column: 1 / -1;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+    header {
+        padding: 22px 5%;
+    }
+
+    main {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .summary-container,
+    .summary-section > div {
+        grid-template-columns: 1fr;
+    }
+
+    #transaction-form {
+        grid-template-columns: 1fr;
+    }
+
+    .transaction-item {
+        flex-wrap: wrap;
+    }
+
+    .summary-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .transaction-item {
+        gap: 10px;
+    }
+
+    .transaction-amount {
+        font-size: 13px;
+    }
+}
